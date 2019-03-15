@@ -3,18 +3,19 @@
 
 1.0版本。encoding是编码声明，代表xml文件采用utf-8的编码格式。
 **命名空间**
-* 1. 1. xmlns
-* 1. 1. XML NameSpace的缩写，因为XML文件的标签名称都是自定义的，自己写的和其他人定义的标签很有可能会重复命名，而功能却不一样，Spring默认的命名空间就是http://www.springframework.org/schema/beans。Spring容器在解析xml文件时，会获取标签的命名空间来跟上述url比较，判断是否为默认命名空间。
+*  1. xmlns
+*  1. XML NameSpace的缩写，因为XML文件的标签名称都是自定义的，自己写的和其他人定义的标签很有可能会重复命名，而功能却不一样，Spring默认的命名空间就是http://www.springframework.org/schema/beans。Spring容器在解析xml文件时，会获取标签的命名空间来跟上述url比较，判断是否为默认命名空间。
 
-* 1. 1. xmlns:xsi
-* 1. 1. 全名xml schema instance，是指具体用到的schema资源文件里定义的元素所准守的规范。即http://www.w3.org/2001/XMLSchema-instance这个文件里定义的元素遵守什么标准 。
+*   xmlns:xsi
+*   全名xml schema instance，是指具体用到的schema资源文件里定义的元素所准守的规范。即http://www.w3.org/2001/XMLSchema-instance这个文件里定义的元素遵守什么标准 。
 
-* 1. 1. xsi:schemaLocation
-* 1. 1. 本文档里的xml元素所遵守的规范，这些规范都是由官方制定的，可以进你写的网址里面看版本的变动。xsd的网址还可以帮助你判断使用的代码是否合法。
+*   xsi:schemaLocation
+*   本文档里的xml元素所遵守的规范，这些规范都是由官方制定的，可以进你写的网址里面看版本的变动。xsd的网址还可以帮助你判断使用的代码是否合法。
 
-* 1. 1. 那么问题来了，感觉上述信息都要在线验证，如果我的应用离线运行，那怎么办呢？Spring也考虑到了这个问题，所以都会在jar包中附带上相应的的xsd文件
+*  那么问题来了，感觉上述信息都要在线验证，如果我的应用离线运行，那怎么办呢？Spring也考虑到了这个问题，所以都会在jar包中附带上相应的
+的xsd文件
 **context标签**
-spring从2.5版本开始支持注解注入，注解注入可以省去很多的xml配置工作。由于注解是写入java代码中的，所以注解注入会失去一定的灵活性，我们
+  spring从2.5版本开始支持注解注入，注解注入可以省去很多的xml配置工作。由于注解是写入java代码中的，所以注解注入会失去一定的灵活性，我   们
 
 要根据需要来选择是否启用注解注入。
 ```<context:annotation-config />
