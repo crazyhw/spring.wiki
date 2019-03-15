@@ -29,4 +29,4 @@ maven工程的运行poml compile
 如果有这个配置则任何项目都可以创建子模块，硬要这样创建的话整个项目会变的不伦不类。看来maven在判断一个项目是否可以创建子模
 
 2.整个项目的目录结构参考
-https://www.cnblogs.com/wangmingshun/p/6383576.html
+<https://www.cnblogs.com/wangmingshun/p/6383576.html>
