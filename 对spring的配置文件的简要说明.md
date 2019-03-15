@@ -3,8 +3,8 @@
 
 1.0版本。encoding是编码声明，代表xml文件采用utf-8的编码格式。
 **命名空间**
-*  1. xmlns
-*  1. XML NameSpace的缩写，因为XML文件的标签名称都是自定义的，自己写的和其他人定义的标签很有可能会重复命名，而功能却不一样，Spring默认的命名空间就是http://www.springframework.org/schema/beans。Spring容器在解析xml文件时，会获取标签的命名空间来跟上述url比较，判断是否为默认命名空间。
+*   xmlns
+*   XML NameSpace的缩写，因为XML文件的标签名称都是自定义的，自己写的和其他人定义的标签很有可能会重复命名，而功能却不一样，Spring默认  的命名空间就是http://www.springframework.org/schema/beans。Spring容器在解析xml文件时，会获取标签的命名空间来跟上述url比较，判断是 否为默认命名空间。
 
 *   xmlns:xsi
 *   全名xml schema instance，是指具体用到的schema资源文件里定义的元素所准守的规范。即http://www.w3.org/2001/XMLSchema-instance这个文件里定义的元素遵守什么标准 。
