@@ -6,13 +6,13 @@
 
 示例代码:
 Java代码 
-
+```
     @Autowired  
     public class Car(Brand benz)  
     {  
        this.brand=benz;  
     }  
-
+```
 Car这个类被标注了,那么spring扫描到之后,发现需要Brand这个类的实例对象,那么spring会去ioc容器中找到类型匹配的对象注入。
 ## 
 1.
@@ -34,7 +34,7 @@ Car这个类被标注了,那么spring扫描到之后,发现需要Brand这个类�
 
 首先，在applicationContext.xml文件中加一行：
 
-<context:component-scan base-package="com.hzhi.clas"/> 
+```<context:component-scan base-package="com.hzhi.clas"/> ```
 
 2.加上这一行以后，将自动扫描路径下面的包，如果一个类带了@Service注解，将自动注册到Spring容器，不需要再在applicationContext.xml文件定义bean了，类似的还包括@Component、@Repository、@Controller。
 
@@ -49,15 +49,16 @@ public class CourseDAOImpl extends HibernateDaoSupport implements CourseDAO{
     
 }
 
-复制代码
+```
 
 其作用就相当于applicationContext.xml文件里面的：
 
    ``` <bean id="courseDAO"
          class="com.hzhi.course.dao.CourseDAOImpl" scope="prototype">
          ......    
-    </bean>    
-####
+    </bean>  
+  ```  
+###
 1.基于XML配置的Spring AOP
 
 采用声明的方式实现（在XML文件中配置），大致步骤为：配置文件中配置pointcut, 在java中用编写实际的aspect 类, 针对对切入点进行相关的业务处理。
