@@ -39,9 +39,9 @@ Car这个类被标注了,那么spring扫描到之后,发现需要Brand这个类�
 2.加上这一行以后，将自动扫描路径下面的包，如果一个类带了@Service注解，将自动注册到Spring容器，不需要再在applicationContext.xml文件定义bean了，类似的还包括@Component、@Repository、@Controller。
 
 比如下面这个类：
-复制代码
 
-@Service("courseDAO")
+
+```@Service("courseDAO")
 @Scope("prototype")
 public class CourseDAOImpl extends HibernateDaoSupport implements CourseDAO{
 
@@ -53,7 +53,7 @@ public class CourseDAOImpl extends HibernateDaoSupport implements CourseDAO{
 
 其作用就相当于applicationContext.xml文件里面的：
 
-    <bean id="courseDAO"
+   ``` <bean id="courseDAO"
          class="com.hzhi.course.dao.CourseDAOImpl" scope="prototype">
          ......    
     </bean>    
