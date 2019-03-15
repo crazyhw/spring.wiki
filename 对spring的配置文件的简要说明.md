@@ -60,20 +60,20 @@ repositories本来就是仓库的意思。这部分的内容不是必须的，�
 
 3. runtime，表示被依赖项目无需参与项目的编译，不过后期的测试和运行周期需要其参与。与compile相比，跳过编译而已
 
-4. provided，表示只有当JDK或者一个容器已经提供了这个依赖后才使用。例如，如果你开发了一个web应用，你可能在编译classpath的过程中需要可
+4.  provided，表示只有当JDK或者一个容器已经提供了这个依赖后才使用。例如，如果你开发了一个web应用，你可能在编译classpath的过程中需要可
 
-用的servlet API来编译一个servlet。但是你不会想要在打包好的war文件中包含这个servlet API。这个API会由你的应用服务器或者servlet容器来
+    用的servlet API来编译一个servlet。但是你不会想要在打包好的war文件中包含这个servlet API。这个API会由你的应用服务器或者servlet容器来
 
 
 5. system，与provided类似，但是你必须显式的提供一个本地jar包的路径（systemPath）
-**build标签有两种**。
-上面我们写的这种，是直接在project下面的标签，还有一种，是在profile下面的标签，其中，finalName是最终编译生成的名字，比如如果最终我们
+   **build标签有两种**。
+   上面我们写的这种，是直接在project下面的标签，还有一种，是在profile下面的标签，其中，finalName是最终编译生成的名字，比如如果最终我们
 
-生成了一个.war文件，那么这个文件的名字就是finalName.wardefaultGoal是执行构建时默认的goal或phase，如jar:jar或者package等
+   生成了一个.war文件，那么这个文件的名字就是finalName.wardefaultGoal是执行构建时默认的goal或phase，如jar:jar或者package等
 
-plugins给出构建过程中所用到的插件。
+   plugins给出构建过程中所用到的插件。
 
-这里我们常用到的插件有：
+ 这里我们常用到的插件有：
 
 * maven-compiler-plugin插件，因为maven的核心插件compile插件默认只支持编译JAVA1.3，如果你要使用java6，必须要使用这个maven-compiler-
 * plugin插件才可以使用JAVA的更高版本
