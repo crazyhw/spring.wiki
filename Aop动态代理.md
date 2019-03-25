@@ -14,6 +14,8 @@
 
 2.通过**为Proxy类指定ClassLoader对象和一组interface**来创建动态代理
 ### 名词注解
+
+
 1.lassLoader：的具体作用就是将class文件加载到jvm虚拟机中去，程序就可以正确运行了。但是，jvm启动的时候，并不会一次性加载所有的class文件，
 DK生成的动态代理类实现和具体类相同的接口，并持有InvocationHandler对象（InvocationHandler对象又持有具体类），调用动态代理类中方法，
 
@@ -33,3 +35,12 @@ DK生成的动态代理类实现和具体类相同的接口，并持有Invocatio
 (Interfaces)，不是类(Class)，也不是抽象类。在运行时才知道具体的实现，spring aop就是此原理。Proxy.newProxyInstance创建的代理对象是
 
 在JVM运行时动态生成的一个对象，这个对象不是我们知道的任何一个对象，而是运行时动态生成的，并且命名方式都是以$Proxy这种类型的。
+### CGLib实现动态代理
+
+JDK中所要进行动态代理的类必须要实现一个接口，也就是说只能对该类所实现接口中定义的方法进行代理，这在实际编程中具有一定的局限性，而且使
+
+用反射的效率也并不是很高。使用CGLib实现动态代理，完全不受代理类必须实现接口的限制，而且CGLib底层采用ASM字节码生成框架，使用字节码技术
+
+生成代理类，比使用Java反射效率要高。唯一需要注意的是，CGLib不能对声明为final的方法进行代理，因为CGLib原理是动态生成被代理类的子类在调
+
+用目标方法时，**CGLib会回调MethodInterceptor接口方法拦截**，来实现你自己的代理逻辑，类似于JDK中的InvocationHandler接口
