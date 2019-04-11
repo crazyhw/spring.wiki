@@ -1,3 +1,9 @@
+在hibernate中，**  通常配置对象关系映射关系有两种，一种是基于xml的方式，另一种是基于annotation的注解方式 **，熟话说，萝卜青菜，可
+
+有所爱，每个人都有自己喜欢的配置方式，我在试了这两种方式以后，但annotation的方式可以更简单，所以这里就简单记录下通过annotation来配置
+
+各种映射关系，在hibernate4以后已经将annotation的jar包集成进来了，如果使用hibernate3的版本就需要引入annotation的jar包。
+## 基于xml文件
 ``` 
 
 
@@ -61,7 +67,94 @@
 
 
 ```
+### 基于注解（Hibernate Annotation）
 
+使用Hibernate Annotation来做对象关系映射
+
+ 1) 添加必须包： 
+
+    hibernate-jpa-2.0-api-1.0.0.Final.jar
+
+ 2) 在实体类中添加JPA的标准注解来进行对象关系映射.注解可以添加在属性上，也可以添加在getXxx()方法之上。
+
+    a) @Entity 映射一个实体类
+
+       @Table　指定关联的表
+
+    b) @Id 映射OID
+
+    c) @GeneratedValue 指定OID的生成策略
+
+    d) @Version 映射版本号属性
+
+    e) @Column 指定属性对应的列的信息
+
+    f) @Temporal 指定日期时间的类型(TIMESTAMP,DATE,TIME)
+
+    g) 简单属性可以不用注解。默认就是@Basic
+
+    h) @Transient 指定属性不需要映射
+
+    i) 复杂属性：关联，继承，组件，联合主键，集合
+
+    
+
+ 3) 在Hibernate全局配置文件中使用声明映射类的方式：
+
+    <mapping class="实体类的全限定名"/>
+
+    
+
+ 4) 使用Annotation来映射对象关系时，加载Hibernate全局配置要使用AnnotationConfiguration类
+
+ 5) 持久化操作与之前没有区别。
+
+ 
+
+2. Hibernate Annotation 基本映射
+
+  
+
+3. 映射多对一
+
+  1) @ManyToOne
+
+  2) 指定关联列@JoinColumn(name="xxx_id")
+
+  
+
+4. 映射一对多
+
+  1) @OneToMany  默认会使用连接表做一对多的关联
+
+  2) 添加@JoinColumn(name="xxx_id")后，就会使用外键关联，而不使用连接表了。
+
+
+
+5. 映射双向一对多
+
+  1) 在多端： 
+
+     @ManyToOne
+
+  2) 在一端：
+
+     @OneToMany(mappedBy="多端的关联属性名"):----升级后-->  @OneToMany
+
+     @JoinColumn(name="外键名")
+
+ ### 注在一个类中有多个实体要注明实体间的关系 @ManyToOne和@OneToMany 
+
+1.ManyToOne（多对一）单向：** 不产生中间表 **，但可以用@Joincolumn（name="  "）来指定生成外键的名字，** 外键在多的一方表中产生**！
+
+2.OneToMany（一对多）单向：** 会产生中间表，此时可以用@onetoMany @Joincolumn（name=" "）避免产生中间表 **，并且指定了外键的名字（别看  @joincolumn在一中写着，但它存在在多的那个表中）
+
+3.OneToMany ,ManyToOne 双向（两个注解一起用的）：如果不在@OneToMany中加mappedy属性就会产生中间表，此时通常在@ManyToOne的注      
+ 解下再添上注解@Joincolumn(name=" ")来指定外键的名字** (说明：多的一方为关系维护端，关系维护端负责外键记录的更新，关系被维护端没有
+ 
+  权利更新外键记录)！**更新时先更新没有关系维护的一方然后再更新关系被维护端（@OneToMany(mappedBy="一对多中，多中一的属性")出mapby
+ 
+   为被维护端|||默认为延迟加载)
 
 
 
