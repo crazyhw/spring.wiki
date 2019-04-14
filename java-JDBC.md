@@ -36,9 +36,9 @@ getString()或getInt()等方法在被调用时，**程序会一次性地把数�
 数据库中去获取数据，因此使用这种方法不会因为数据量过大而出错**。
 
 注意
-**一般来讲，在使用JDBC访问数据库是，createStatement和prepartStatement最好放在循环外面，而且使用了这些Statement后需要及时关闭。最
+** 一般来讲，在使用JDBC访问数据库是，createStatement和prepartStatement最好放在循环外面，而且使用了这些Statement后需要及时关闭。
 
-好是在执行了一次executeQuery、executeUpdate等之后** 如果不需要使用结果集（ResultSet）的数据，就马上将Statement关闭。因为每次执行
+最好是在执行了一次executeQuery、executeUpdate等之后 ** 如果不需要使用结果集（ResultSet）的数据，就马上将Statement关闭。因为每次行
 
 conn.createStatement()或conn.prepareStatement(),实际上都相当于在数据库中打开了一个cursor(游标)，如果把对这两个方法调用放到循环
 
