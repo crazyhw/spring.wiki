@@ -1,4 +1,4 @@
-# java JDBC
+****# java JDBC
 java jdbc  是针对java项目访问dao层的统一接口，其提供了连接数据库的的方法，和访问数据库的接口，对于不同的数据库只需通过接口便可以实现
 
 和数据库的连接
@@ -10,7 +10,7 @@ java jdbc  是针对java项目访问dao层的统一接口，其提供了连接�
 * JDBC 驱动程序的数据库系统， 开发了特殊的驱动程序: JDBC- ODBC 桥， 该驱动程序支持 JDBC 通过现有的 ODBC 驱动程序访问其数据库系统。JDBC 
 
 * 的基本层次结构由 Java 程序、JDBC 驱动程序管理器、驱动程序和数据库四部分组成 
-** Statement 接口提供了三种执行 SQL 语句的方法：executeQuery、executeUpdate 和 execute。使用哪一个方法由 SQL 语句所产生的内容决定。 **
+** Statement 接口提供了三种执行 SQL 语句的方法**：executeQuery、executeUpdate 和 execute。使用哪一个方法由 SQL 语句所产生的内容决定。 **
 
 ## statements的方法
 1. 方法executeQuery 
