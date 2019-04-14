@@ -4,7 +4,7 @@
 
 * serialVersionUID适用于java序列化机制。简单来说，JAVA序列化的机制是通过判断类的serialVersionUID来验证的版本一致的。**在进行反序列
 
-化时，JVM会把传来的字节流中的serialVersionUID于本地相应实体类的serialVersionUID进行比较。**如果相同说明是一致的，可以进行反序列化，否则会出现反序列化版本一致的异常，即是InvalidCastException。
+化时，JVM会把传来的字节流中的serialVersionUID于本地相应实体类的serialVersionUID进行比较如果相同说明是一致的，可以进行反序列化，否则会出现反序列化版本一致的异常，即是InvalidCastException**
 
 * 具体序列化的过程是这样的：
 序列化操作时会把系统当前类的serialVersionUID写入到序列化文件中，当反序列化时系统会自动检测文件中的serialVersionUID，判断它是否与当
