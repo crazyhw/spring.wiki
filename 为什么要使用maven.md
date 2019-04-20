@@ -49,7 +49,7 @@ JavaEE开发中需要使用到的jar包种类繁多，几乎每个jar包在其�
 
 在此之前，我们往往需要手动去修改相对应的配置文件然后打成war，才能部署到相应的环境上。但是**maven能让我们打war的时候指定一个参数，就能
 
-自动把项目编译成对应环境的war即那就是maven-profile**用法clean package -Ppro即构建出生产环境需要的war包**
+自动把项目编译成对应环境的war即那就是maven-profile用法：clean package -Ppro即构建出生产环境需要的war包
 
 ```
  <property
