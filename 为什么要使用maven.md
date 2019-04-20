@@ -44,5 +44,25 @@ JavaEE开发中需要使用到的jar包种类繁多，几乎每个jar包在其�
 域平台。pom文件中包含了项目的信息和maven build项目所需的配置信息，通常有项目信息(如版本、成员)、项目的依赖、插件和goal、build选项等
 
 等** pom是可以继承的，通常对于一个大型的项目或是多个module的情况，子模块的pom需要指定父模块的pom
- 
--
+2.maven-profile
+在java开发的过程中，我们经常要面对各种各样的环境，比如开发环境，测试环境，正式环境，而这些环境对项目的需求也不相同。
+
+在此之前，我们往往需要手动去修改相对应的配置文件然后打成war，才能部署到相应的环境上。但是**maven能让我们打war的时候指定一个参数，就能
+
+自动把项目编译成对应环境的war即那就是maven-profile**用法clean package -Ppro即构建出生产环境需要的war包**
+
+```
+ <property
+
+    name="name"
+  
+属性的名称，必选属性
+
+column=""
+
+可选的字段，如果不填写则默认的和字段名称相同。
+    access="field"
+    type=""
+    update="true"
+    insert="true"
+    formula=""
