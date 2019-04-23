@@ -207,5 +207,58 @@ precision属性和scale属性表示精度，当字段类型为double时，precis
 
 注
 @Column可以标注在属性前或getter方法前也可以在属性前JPA规范中并没有明确指定那种标注方法，只要两种标注方式任选其一都可以。
+### 名词解析
+1.Configuration类
+作用：（1）读取hibernate.cfg.xml文件
+
+                 （2）管理对象关系映射文件<mapping resource="">
+
+                 （3）加载hibernate的驱动，例如：url,用户名
+
+                 （4）管理hibernate配置信息
+
+即An instance of org.hibernate.cfg.Configuration represents an entire set of mapping of an application's java types to an SQL database.
+2.SessionFactory（会话工厂）接口
+
+    *缓存sql语句和某些数据（称为Session级缓存）
+    *
+    *在应用程序初始化的时候创建，是一个重量级类（耗内存），一般使用单例模式保证一个应用中只需要一个SessionFactory实例
+    * **在如果某个应用访问多个数据库，则要创建多个会话工厂实例，一般是一个数据库一个会话工厂实例。**
+    ** 通过SessionFactory接口可以获得Session（会话）实例。**
+    
+示意代码如下：
+```
+    1. Configuration cf = new Configuration().configure();
+    2. SessionFactory sf = cf.buildSessionFactory();
+    3. Session s = sf.getCurrentSession();
+      //或者是：Session s = sf.openSession();
+
+    注意： 这里有关sf.getCurrentSession()和sf.oopenSession()的区别：openSession()是每次可以获取一个全新的  
+
+    **session；getCurrentSession()获取的是和当前线程绑定的session，即：在同一个线程中我们获取的session是同一个session**，
+  
+    这样的话可以利于事务的控制。如果是使用getCurrentSessionn()，需要再hibernate.cfg.xml文件中配置如下：
+
+    1 <!--配置可以使用getCurrentSession-->
+    2 <property name="hibernate.current_session_context_class">thread</property>
+
+     在使用过程中openSession()和getCurrentSession()的选择原则：①如果需要在同一个线程中，保证使用同一个Session时，则使用
+
+     **getCurrentSession();②如果在一个线程中，需要使用不同的Session,则使用openSession();**
+
+    openSession()和getCurrentSession区别：
+
+    采用getCurrentSession（）创建的session会绑定到当前线程中，而采用openSession（） 创建的session则不会
+    
+    **采用getCurrentSession（）创建的session在commit或rollback时，会自动关闭，而采用openSession（）创建的session必须手动关闭。**
+   
+     使用getCurrentSession（）需要在hibernate.cfg.xml文件中加入如下配置:
+
+    1 <!--如果使用的是本地事务（jdbc事务）配置可以使用getCurrentSession,-->
+    2 <property name="hibernate.current_session_context_class">thread</property>
+    3 <!-- 如果使用的是全局事务（jta事务）-->
+    4 <properity name="hibernate.current_session_context_class">jta</properity>
+
+     
 
 
