@@ -9,3 +9,11 @@ DML(Data Manipulation Language)数据操纵语言命令使用户能够查询数�
 具体用法参考:
 [maven -plugs]
 (https://github.com/divinespear/jpa-schema-gradle-plugin/blob/master/README.md#jpa-schema-gradle-plugin?tdsourcetag=s_pcqq_aiomsg)
+注可能出现的错误:
+``` The server time zone value '???ú±ê×??±??' is unrecognized or represents more than one time zone. 
+    You must configure either the server or
+```
+ JDBC driver (via the serverTimezone configuration property) 原因时区错误数据库中日期数据比实际晚了八个小时，
+解决办法:
+ 查使用root用户登录mysql，执行以下语句
+```set global time_zone='+8:00';```
