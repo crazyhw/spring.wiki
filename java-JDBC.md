@@ -31,14 +31,14 @@ java jdbc  是针对java项目访问dao层的统一接口，其提供了连接�
 
 getString()或getInt()等方法在被调用时，**程序会一次性地把数据都放到内存**中，然后通过调用ResultSet的next()和getString()等方法来获取数据。
 
-当数据量大到内存中放不下时就会抛出异常，而使用getObject()方法就不会出现这种问题，**因为数据不会一次性被读到内存中，每次调用时会直接从
+当数据量大到内存中放不下时就会抛出异常，而使用getObject()方法就不会出现这种问题，** 因为数据不会一次性被读到内存中，每次调用时会直接
 
-数据库中去获取数据，因此使用这种方法不会因为数据量过大而出错**。
+从数据库中去获取数据，因此使用这种方法不会因为数据量过大而出错 **。
 
 注意
 ** 一般来讲，在使用JDBC访问数据库是，createStatement和prepartStatement最好放在循环外面，而且使用了这些Statement后需要及时关闭。
 
-最好是在执行了一次executeQuery、executeUpdate等之后 ** 如果不需要使用结果集（ResultSet）的数据，就马上将Statement关闭。因为每次行
+最好是在执行了一次executeQuery、executeUpdate等之后** 如果不需要使用结果集（ResultSet）的数据，就马上将Statement关闭。因为每次行
 
 conn.createStatement()或conn.prepareStatement(),实际上都相当于在数据库中打开了一个cursor(游标)，如果把对这两个方法调用放到循环
 
