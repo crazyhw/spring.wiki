@@ -90,7 +90,8 @@ Profile Build包含了基本的build元素，而Project Build还包含两个特�
     inherited，该execution是否可被子项目继承
     configuration，该execution的其他配置参数
 
-4) <pluginManagement>
+4.pluginManagement>
+
 在<build>中，<pluginManagement>与<plugins>并列，**两者之间的关系类似于<dependencyManagement>与<dependencies>之间的关系**
 
 <pluginManagement>中也配置<plugin>，其配置参数与<plugins>中的<plugin>完全一致。只是，<pluginManagement>往往出现在父项目中，其
@@ -99,12 +100,12 @@ Profile Build包含了基本的build元素，而Project Build还包含两个特�
 
 <pluginManagement>对该插件的配置，从而避免在子项目中进行重复配置。
 
-3. Project Build特有的<...Directory>
+ Project Build特有的<...Directory>
 往往配置在父项目中，供所有父子项目使用。示例如下：
 
 目录可以使用绝对路径，如示例所示。如果使用相对路径，则所有的相对路径都是在${basedir}目录下。
 
-4. Project Build特有的<extensions>
+ Project Build特有的<extensions>
 **<extensions>是执行构建过程中可能用到的其他工具，在执行构建的过程中被加入到classpath中**
 
 也可以通过<extensions>激活构建插件，从而改变构建的过程。
