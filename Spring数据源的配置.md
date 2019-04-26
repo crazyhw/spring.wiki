@@ -40,6 +40,7 @@ removeAbandonedTimeout：几秒后数据连接会自动断开，在removeAbandon
 
 logAbandoned：是否记录中断事件， 默认为 false；
  在Spring项目中使用org.springframework.jdbc.datasource.DriverManagerDataSource（DriverManagerDataSource）（没有连接池，适合测试）
+
 ## c3p0的 数据源配置
 Class：ComboPooledDataSource
 全限定名：com.mchange.v2.c3p0.ComboPooledDataSource
@@ -76,17 +77,19 @@ Class：ComboPooledDataSource
 <property name="password" value="${jdbc.password}"></property>
 </bean>
 ```
-其中<context:property-placeholder location="classpath:jdbc.properties" />用于加载数据源配置文件
+其中<context:property-placeholder location="classpath:jdbc.properties" />**用于加载数据源配置文件
 
-PropertyPlaceholderConfigurer实现了BeanFactoryPostProcessor接口，它能够对<bean/>中的属性值进行外在化管理。开发者可以提供单独的属
+PropertyPlaceholderConfigurer实现了BeanFactoryPostProcessor接口，它能够对<bean/>中的属性值进行外在化管理。开发者可以提供单独性文
 
-性文件来管理相关属性。--DI容器实例化userInfo前，PropertyPlaceholderConfigurer会修改userInfo的元数据信息（<bean/>定义）为简
+件来管理相关属性。**
 
-PropertyPlaceholderConfigurer的使用**Spring提供了<context:property-placeholder/>元素开发者便不用PropertyPlaceholderConfigurer
+例化userInfo前，PropertyPlaceholderConfigurer会修改userInfo的元数据信息（<bean/>定义）为简PropertyPlaceholderConfigure
 
-对象了**果它未找到${xxx}中定义的xxx键，它还会去JVM系统属性（System.getProperty()）和环境变量（System.getenv()）中寻找。通过启用
+用**Spring提供了<context:property-placeholder/>元素开发者便不用PropertyPlaceholderConfigurer对象了**果它未找到${xxx}中定义的xxx
 
-systemPropertiesMode和searchSystemEnvironment属性，
+键，它还会去JVM系统属性（System.getProperty()）和环境变量（System.getenv()）中寻找。systemPropertiesModesearchSystemEnvironment
+
+属性，
 
 载数据源配置文件：
 ```
