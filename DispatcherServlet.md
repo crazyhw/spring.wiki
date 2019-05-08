@@ -79,4 +79,15 @@ public interface Servlet {
 * **Spring主要通过DispatcherServlet实现了Servlet。DispatcherServlet最上层也是继承的是HttpServlet这个类**
 
 * **DispatcherServlet实现了Servlet。DispatcherServlet最上层也是继承的是HttpServlet这个类**
+## ModelAndView
+ModelAndView对象有两个作用：
+
+*作用一 设置转向地址,如下所示（这也是ModelAndView和ModelMap的主要区别）
+
+```ModelAndView view = new ModelAndView("path:ok");```
+
+* 作用二 用于传递控制方法处理结果数据到结果页面，**也就是说我们把需要在结果页面上需要的数据放到ModelAndView对象中即可添加模型数据用
+
+addObject它的作用类似于request对象的setAttribute方法的作用**
+
 
