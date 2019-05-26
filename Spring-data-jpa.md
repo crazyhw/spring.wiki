@@ -45,3 +45,8 @@ Repository是一个空接口，即是一个标记接口**若我们定义的接�
 *     void flush();//执行缓存与数据库同步 
 *     T saveAndFlush(T entity);//强制执行持久化 
 *     void deleteInBatch(Iterable<T> entities);//删除一个实体集合 
+## SessionFactory
+
+*SessionFactory是Hibernate中的一个类，这个类主要负责保存HIbernate的配置信息，以及对Session的操作
+
+*hibernate-configuration>表明以下的配置是针对session-factory配置的
