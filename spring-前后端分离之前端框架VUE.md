@@ -42,3 +42,5 @@ Vue (读音 /vjuː/，类似于 view) 是一套用于构建用户界面的渐进
 
 ## 页面渲染
 使用iview或elementui框架
+
+##vuex
